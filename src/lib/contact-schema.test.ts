@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { type ContactErrorCode, contactSchema } from "./contact-schema";
+import en from "../../messages/en.json";
+import es from "../../messages/es.json";
+import { CONTACT_ERROR_CODES, type ContactErrorCode, contactSchema } from "./contact-schema";
 
 const valid = {
   name: "Ada Lovelace",
@@ -47,5 +49,15 @@ describe("contactSchema error codes", () => {
     ["honeypot filled", { _hp: "spam" }, "_hp", "bot_detected"],
   ])("%s", (_label, override, field, code) => {
     expect(codesFor({ ...valid, ...override })[field]).toBe(code);
+  });
+});
+
+describe("error code translations", () => {
+  // bot_detected is never shown to users, so it has no translation.
+  const userFacing = CONTACT_ERROR_CODES.filter((c) => c !== "bot_detected");
+
+  it.each(userFacing)("%s has an English and a Spanish message", (c) => {
+    expect(en.contact.form.errors).toHaveProperty(c);
+    expect(es.contact.form.errors).toHaveProperty(c);
   });
 });

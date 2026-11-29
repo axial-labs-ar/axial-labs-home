@@ -48,12 +48,25 @@ describe.each(["en", "es"] as const)("ContactForm errors (%s)", (locale) => {
     expect(document.getElementById("cf-name-error")).toHaveTextContent(errors.name_required);
   });
 
-  it("never shows a raw error code", () => {
+  it("never shows a raw error code or translation key", () => {
     renderForm(locale);
     submit();
-    for (const code of Object.keys(errors)) {
-      expect(screen.queryByText(code)).not.toBeInTheDocument();
+    const alerts = screen.getAllByRole("alert");
+    expect(alerts.length).toBeGreaterThan(0);
+    for (const alert of alerts) {
+      expect(alert.textContent).not.toMatch(/errors\.|_/);
     }
+  });
+
+  it.each([
+    ["name", "cf-name", "a".repeat(101), "name_too_long"],
+    ["email", "cf-email", "ada@", "email_invalid"],
+    ["message", "cf-message", "a".repeat(2001), "message_too_long"],
+  ] as const)("shows the translated %s error for an invalid value", (_field, id, value, code) => {
+    renderForm(locale);
+    fireEvent.change(document.getElementById(id) as HTMLInputElement, { target: { value } });
+    submit();
+    expect(document.getElementById(`${id}-error`)).toHaveTextContent(errors[code]);
   });
 
   it("clears a field's error once it is fixed", () => {
