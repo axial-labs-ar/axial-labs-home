@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { contactSchema } from "@/lib/contact-schema";
-import type { ContactPayload } from "@/lib/contact-schema";
 import { Button } from "@/components/Button/Button";
+import { contactSchema } from "@/lib/contact-schema";
+import type { ContactErrorCode, ContactPayload } from "@/lib/contact-schema";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
 import styles from "./ContactForm.module.css";
 
 type Status = "idle" | "loading" | "success" | "error";
-type FieldErrors = Partial<Record<keyof ContactPayload, string>>;
+type FieldErrors = Partial<Record<keyof ContactPayload, ContactErrorCode>>;
 
 type Props = { locale: string };
 
@@ -33,7 +33,7 @@ export function ContactForm({ locale }: Props) {
       const fieldErrors: FieldErrors = {};
       for (const issue of result.error.issues) {
         const key = issue.path[0] as keyof ContactPayload;
-        if (!fieldErrors[key]) fieldErrors[key] = issue.message;
+        if (!fieldErrors[key]) fieldErrors[key] = issue.message as ContactErrorCode;
       }
       setErrors(fieldErrors);
       return;
@@ -93,7 +93,7 @@ export function ContactForm({ locale }: Props) {
         />
         {errors.name && (
           <span id="cf-name-error" className={styles.errorText} role="alert">
-            {errors.name}
+            {t(`errors.${errors.name}`)}
           </span>
         )}
       </div>
@@ -116,7 +116,7 @@ export function ContactForm({ locale }: Props) {
         />
         {errors.email && (
           <span id="cf-email-error" className={styles.errorText} role="alert">
-            {errors.email}
+            {t(`errors.${errors.email}`)}
           </span>
         )}
       </div>
@@ -145,7 +145,7 @@ export function ContactForm({ locale }: Props) {
         </select>
         {errors.project && (
           <span id="cf-project-error" className={styles.errorText} role="alert">
-            {errors.project}
+            {t(`errors.${errors.project}`)}
           </span>
         )}
       </div>
@@ -167,7 +167,7 @@ export function ContactForm({ locale }: Props) {
         />
         {errors.message && (
           <span id="cf-message-error" className={styles.errorText} role="alert">
-            {errors.message}
+            {t(`errors.${errors.message}`)}
           </span>
         )}
       </div>
