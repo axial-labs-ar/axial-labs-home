@@ -16,7 +16,7 @@ for (const locale of ["en", "es"] as const) {
       await expect(page.getByText(form.errors.email_required)).toBeVisible();
       await expect(page.getByText(form.errors.project_required)).toBeVisible();
       await expect(page.getByText(form.errors.message_too_short)).toBeVisible();
-      await expect(page.getByLabel(form.name_label)).toHaveAttribute("aria-invalid", "true");
+      await expect(page.getByLabel(form.name_label, { exact: true })).toHaveAttribute("aria-invalid", "true");
     });
 
     test("valid submit shows the success message", async ({ page }) => {
@@ -27,10 +27,10 @@ for (const locale of ["en", "es"] as const) {
       });
 
       await page.goto(`/${locale}#contact`);
-      await page.getByLabel(form.name_label).fill("Ada Lovelace");
+      await page.getByLabel(form.name_label, { exact: true }).fill("Ada Lovelace");
       await page.getByLabel(form.email_label, { exact: true }).fill("ada@example.com");
-      await page.getByLabel(form.project_label).selectOption("software");
-      await page.getByLabel(form.message_label).fill("We need a bilingual marketing site.");
+      await page.getByLabel(form.project_label, { exact: true }).selectOption("software");
+      await page.getByLabel(form.message_label, { exact: true }).fill("We need a bilingual marketing site.");
       await page.getByRole("button", { name: form.submit }).click();
 
       await expect(page.getByText(form.success)).toBeVisible();

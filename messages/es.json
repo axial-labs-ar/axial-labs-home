@@ -60,7 +60,16 @@
       "message_placeholder": "¿Qué estás construyendo?",
       "submit": "Enviar brief.",
       "success": "Recibido. Respondemos en menos de 48 horas.",
-      "error": "Error al enviar. Escríbenos directamente."
+      "error": "Error al enviar. Escríbenos directamente.",
+      "errors": {
+        "name_required": "Escribe tu nombre.",
+        "name_too_long": "Tu nombre debe tener menos de 100 caracteres.",
+        "email_required": "Escribe tu email para que podamos responderte.",
+        "email_invalid": "Ese email no parece válido. Usa el formato nombre@dominio.com.",
+        "project_required": "Elige un tipo de proyecto.",
+        "message_too_short": "Agrega un poco más. El brief necesita al menos 10 caracteres.",
+        "message_too_long": "El brief debe tener menos de 2.000 caracteres."
+      }
     }
   },
   "pricing": {

@@ -34,7 +34,13 @@ async function loadRoute(env: Record<string, string | undefined>) {
 }
 
 const params = { params: Promise.resolve({ locale: "en" }) };
-const ENV_KEYS = ["RESEND_API_KEY", "CONTACT_TO_EMAIL", "CONTACT_FROM_EMAIL", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"];
+const ENV_KEYS = [
+  "RESEND_API_KEY",
+  "CONTACT_TO_EMAIL",
+  "CONTACT_FROM_EMAIL",
+  "UPSTASH_REDIS_REST_URL",
+  "UPSTASH_REDIS_REST_TOKEN",
+];
 const saved: Record<string, string | undefined> = {};
 
 beforeEach(() => {
@@ -54,7 +60,10 @@ afterEach(() => {
 
 describe("POST /api/contact", () => {
   it("returns 422 with error codes for an invalid payload", async () => {
-    const { POST } = await loadRoute({ RESEND_API_KEY: "re_test", CONTACT_TO_EMAIL: "inbox@example.com" });
+    const { POST } = await loadRoute({
+      RESEND_API_KEY: "re_test",
+      CONTACT_TO_EMAIL: "inbox@example.com",
+    });
     const res = await POST(request({ ...valid, email: "", message: "hi" }), params);
     expect(res.status).toBe(422);
     const body = await res.json();
@@ -87,7 +96,9 @@ describe("POST /api/contact", () => {
       CONTACT_FROM_EMAIL: undefined,
     });
     await POST(request(valid), params);
-    expect(send).toHaveBeenCalledWith(expect.objectContaining({ from: "Axial Labs <onboarding@resend.dev>" }));
+    expect(send).toHaveBeenCalledWith(
+      expect.objectContaining({ from: "Axial Labs <onboarding@resend.dev>" })
+    );
   });
 
   it("returns 500 and sends nothing when CONTACT_TO_EMAIL is missing", async () => {

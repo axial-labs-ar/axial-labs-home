@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contactSchema, type ContactErrorCode } from "./contact-schema";
+import { type ContactErrorCode, contactSchema } from "./contact-schema";
 
 const valid = {
   name: "Ada Lovelace",
@@ -22,7 +22,11 @@ function codesFor(input: Record<string, unknown>): Record<string, ContactErrorCo
 
 describe("contactSchema error codes", () => {
   it("accepts a valid payload and trims text fields", () => {
-    const result = contactSchema.safeParse({ ...valid, name: "  Ada  ", email: " ada@example.com " });
+    const result = contactSchema.safeParse({
+      ...valid,
+      name: "  Ada  ",
+      email: " ada@example.com ",
+    });
     expect(result.success).toBe(true);
     if (result.success) {
       expect(result.data.name).toBe("Ada");

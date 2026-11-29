@@ -1,10 +1,12 @@
-import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
+import { contactSchema } from "@/lib/contact-schema";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
-import { contactSchema } from "@/lib/contact-schema";
+import { type NextRequest, NextResponse } from "next/server";
+import { Resend } from "resend";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL;
+const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || "Axial Labs <onboarding@resend.dev>";
 
 let ratelimit: Ratelimit | null = null;
 if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
@@ -66,9 +68,15 @@ export async function POST(
     return NextResponse.json({ ok: true });
   }
 
+  if (!CONTACT_TO_EMAIL) {
+    // Fail loudly: a deploy with Resend configured but no recipient would drop every brief.
+    console.error("[contact] CONTACT_TO_EMAIL is not set — refusing to send");
+    return NextResponse.json({ error: "Send failed" }, { status: 500 });
+  }
+
   const { error } = await resend.emails.send({
-    from: "Axial Labs <onboarding@resend.dev>",
-    to: "santiagot.roa@gmail.com",
+    from: CONTACT_FROM_EMAIL,
+    to: CONTACT_TO_EMAIL,
     subject: `[${locale.toUpperCase()}] Brief from ${name} — ${project}`,
     replyTo: email,
     text: `Name: ${name}\nEmail: ${email}\nProject: ${project}\n\n${message}`,
