@@ -7,8 +7,12 @@
     "cta_ghost": "Ver el stack →",
     "coordinate": "04°N · 73°W · v1.0"
   },
+  "ticker": {
+    "items": "Sistemas de diseño · UI de producto · Full-stack · Automatización · Tooling · Entrega bilingüe"
+  },
   "services": {
     "eyebrow": "// SERVICIOS",
+    "heading": "Cuatro disciplinas. Un solo repositorio.",
     "s01": {
       "code": "01 / 04",
       "title": "Desarrollo full-stack.",
@@ -32,15 +36,28 @@
   },
   "about": {
     "eyebrow": "// NOSOTROS",
-    "heading": "Construido sobre un eje.",
-    "pull_quote": "La mayoría de las agencias te entregan un PDF. Nosotros te entregamos un repositorio.",
-    "body": "Somos un equipo pequeño de diseñadores e ingenieros que construye sistemas de marca para empresas ambiciosas. Trabajamos en repos, entregamos en semanas y medimos dos veces.",
-    "principles_eyebrow": "// DIFERENCIACIÓN",
-    "p01": "Diseñamos el sistema y el software.",
-    "p02": "Precisión de ingeniería aplicada al trabajo de marca.",
-    "p03": "Outputs modulares. Nada ad-hoc.",
-    "p04": "Herramientas como entregable: librerías de prompts, generadores, pipelines de CI.",
-    "p05": "Producción AI-nativa: cada asset regenerable desde tokens y prompts."
+    "heading": "Leer el terreno. Entregar el sistema.",
+    "index_label": "→ Índice",
+    "q01": {
+      "q": "Quiénes somos",
+      "meta": "Santa Fe, AR",
+      "a": "Un estudio de diseño e ingeniería en Santa Fe, Argentina, fundado en 2026. La marca y el software viven en un solo repositorio y se construyen con los mismos tokens. Trabajamos en inglés y en español, en UTC−3 y de forma asincrónica por defecto."
+    },
+    "q02": {
+      "q": "Cómo trabajamos",
+      "meta": "Ciclos cortos",
+      "a": "En ciclos cortos que muestran resultados rápido. Desde las primeras semanas ya tienes algo funcionando: una dirección, una pantalla, un set de tokens que puedes probar. Desde ahí entregamos en avances visibles. Relevar, enfocar y compilar marcan el orden; tu proyecto marca el ritmo."
+    },
+    "q03": {
+      "q": "Qué te llevas",
+      "meta": "Repositorio",
+      "a": "Un repositorio, no un PDF. Tokens de diseño W3C, una librería de componentes, plantillas y el brief escrito, todo versionado en Git. Tu equipo puede trabajar con él desde el primer día, y seguimos cerca para lo que venga después."
+    },
+    "q04": {
+      "q": "Con quién trabajamos",
+      "meta": "Cualquier escala",
+      "a": "Con quien tenga un producto por construir o una marca por afinar. Fundadores que lanzan su primera versión, startups que crecen más allá de su primera imagen y equipos establecidos que necesitan un sistema que su gente pueda seguir usando. En inglés o en español, desde cualquier lugar."
+    }
   },
   "contact": {
     "eyebrow": "// CONTACTO",
@@ -74,44 +91,28 @@
   },
   "pricing": {
     "eyebrow": "// PRECIOS",
-    "hourly_eyebrow": "→ Acceso anticipado · Piloto",
-    "hourly_title": "Tarifa por hora",
-    "hourly_price": "20",
-    "hourly_qualifier": "Sin compromiso · Paga a medida que avanzas",
-    "hourly_includes": "// Incluye",
-    "hourly_i1": "Alcance flexible por sesión",
-    "hourly_i2": "Colaboración asíncrona por email",
-    "hourly_i3": "Check-in semanal de progreso",
-    "hourly_i4": "Entregables rastreados en Git",
-    "hourly_i5": "Trabajo de marca, UI o automatización",
-    "hourly_note_strong": "Diseñado para primeros clientes.",
-    "hourly_note_body": "Reserva un bloque de horas. Empieza pequeño, amplía según crezca el trabajo. Para fundadores que quieren avanzar sin un retainer a largo plazo.",
-    "hourly_cta": "Reservar horas",
-    "divider_label": "→ Proyectos a precio fijo",
-    "studio_tier": "Studio",
-    "studio_subtitle": "Proyecto completo.",
-    "studio_price": "$24,000+",
-    "studio_f1": "Sistema de marca completo",
-    "studio_f2": "Tokens de diseño + librería de componentes",
-    "studio_f3": "Diseño e implementación de UI de producto",
-    "studio_f4": "Equipo dedicado, sprint de cuatro semanas",
-    "studio_cta": "Escríbenos",
-    "os_tier": "OS · Kit inicial",
-    "os_subtitle": "Productizado.",
-    "os_price": "$4,800/mes",
-    "os_f1": "Sistema de identidad tokenizado",
-    "os_f2": "Librería Figma + Storybook",
-    "os_f3": "Actualizaciones mensuales de tokens",
-    "os_f4": "Soporte de diseño asíncrono",
-    "os_cta": "Iniciar",
-    "foundry_tier": "Foundry · Open source",
-    "foundry_subtitle": "Gratis para siempre.",
-    "foundry_price": "$0",
-    "foundry_f1": "Primitivos de tokens Axial",
-    "foundry_f2": "Configuración de Style Dictionary",
-    "foundry_f3": "Scaffold de componentes base",
-    "foundry_f4": "Licencia MIT",
-    "foundry_cta": "GitHub"
+    "heading": "Un precio a la medida del trabajo.",
+    "lead": "Desde un ajuste puntual hasta un producto completo. Pagas por hora o por proyecto, lo que mejor te funcione.",
+    "scale_start": "Pequeño",
+    "scale_end": "Grande",
+    "z1": {
+      "title": "Un ajuste puntual",
+      "desc": "Auditoría, bug, una función"
+    },
+    "z2": {
+      "title": "Una landing",
+      "desc": "Una página lista para lanzar"
+    },
+    "z3": {
+      "title": "Un sitio de marketing",
+      "desc": "Varias páginas, bilingüe, CMS"
+    },
+    "z4": {
+      "title": "Un producto",
+      "desc": "MVP o plataforma"
+    },
+    "cta": "Pedir una propuesta",
+    "note": "Brief → llamada de 30 min → propuesta en 48 h"
   },
   "footer": {
     "legal": "© 2026 — Axial Labs // Systems for ambitious software",

@@ -1,58 +1,92 @@
 .btn {
+  position: relative;
   font-family: var(--font-mono);
   font-size: var(--size-12);
   font-weight: var(--weight-medium);
   letter-spacing: var(--track-wider);
   text-transform: uppercase;
+  border: 0;
   border-radius: 0;
-  padding: var(--space-2) var(--space-4);
-  min-height: 44px;
+  padding: var(--space-4) var(--space-5);
+  min-height: 48px;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  justify-content: center;
   line-height: 1;
   white-space: nowrap;
-  transition: background var(--duration-ui) var(--ease-axial), border-color var(--duration-ui)
-    var(--ease-axial), color var(--duration-ui) var(--ease-axial), box-shadow var(--duration-ui)
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--duration-ui) var(--ease-axial), box-shadow var(--duration-ui)
     var(--ease-axial);
 }
 
-/* Primary — voltage */
+/* Fill that wipes up from the baseline on hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--duration-hero) var(--ease-axial);
+}
+
+.btn:hover::before {
+  transform: scaleY(1);
+}
+
+/* Rolling label */
+.label {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.labelFace,
+.labelTwin {
+  display: inline-block;
+  transition: transform var(--duration-hero) var(--ease-axial);
+}
+
+.labelTwin {
+  position: absolute;
+  inset: 0;
+  transform: translateY(110%);
+}
+
+.btn:hover .labelFace {
+  transform: translateY(-110%);
+}
+
+.btn:hover .labelTwin {
+  transform: translateY(0);
+}
+
+/* Primary: solid Voltage, Bone wipes in */
 .primary {
-  color: var(--axial-voltage);
-  border: 1px solid var(--axial-voltage);
-  background: transparent;
-}
-
-.primary:hover {
-  background: var(--axial-voltage);
   color: var(--axial-black);
-  box-shadow: var(--shadow-glow-soft);
-}
-
-.primary:active {
   background: var(--axial-voltage);
-  color: var(--axial-black);
-  box-shadow: var(--shadow-glow-strong);
 }
 
-/* Ghost — graphite */
+.primary::before {
+  background: var(--axial-bone);
+}
+
+/* Ghost: Black with a 1px graphite border, Bone on hover */
 .ghost {
-  color: var(--graphite-300);
-  border: 1px solid var(--graphite-700);
-  background: transparent;
+  color: var(--axial-bone);
+  background: var(--axial-black);
+  box-shadow: inset 0 0 0 1px var(--graphite-500);
+}
+
+.ghost::before {
+  background: var(--graphite-800);
 }
 
 .ghost:hover {
-  border-color: var(--graphite-400);
-  color: var(--axial-bone);
-}
-
-.ghost:active {
-  border-color: var(--graphite-300);
-  color: var(--axial-bone);
+  box-shadow: inset 0 0 0 1px var(--axial-bone);
 }
 
 /* Disabled */
@@ -62,8 +96,18 @@
   pointer-events: none;
 }
 
-@media (max-width: 480px) {
-  .ghost {
-    border-color: var(--graphite-500);
+@media (prefers-reduced-motion: reduce) {
+  .btn::before,
+  .labelFace,
+  .labelTwin {
+    transition: none;
+  }
+
+  .btn:hover .labelFace {
+    transform: none;
+  }
+
+  .labelTwin {
+    display: none;
   }
 }

@@ -1,0 +1,10 @@
+/* Terrain always sits at z-0, behind every piece of content. */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: var(--z-0);
+  pointer-events: none;
+}

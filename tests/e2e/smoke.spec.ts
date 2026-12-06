@@ -1,5 +1,5 @@
-import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
 
 const locales = ["en", "es"] as const;
 
@@ -44,7 +44,9 @@ for (const locale of locales) {
 
     test("locale switcher shows correct active locale", async ({ page }) => {
       await page.goto(`/${locale}`);
-      const switcher = page.getByLabel("Language switcher");
+      // The switcher renders in the navbar, the mobile menu and the contact
+      // section; check the first one the viewport actually shows.
+      const switcher = page.locator("[aria-label='Language switcher']:visible").first();
       await expect(switcher).toBeVisible();
       // Active locale rendered as <span aria-current="true">
       const active = switcher.locator("[aria-current='true']");
@@ -83,17 +85,50 @@ for (const locale of locales) {
       await expect(cards).toHaveCount(4);
     });
 
-    test("about section has pull-quote and principles list", async ({ page }) => {
+    test("about section has heading and a four-entry index", async ({ page }) => {
       await page.goto(`/${locale}`);
-      await expect(page.locator("#about blockquote")).toBeVisible();
-      const principles = page.locator("#about ol li");
-      await expect(principles).toHaveCount(5);
+      await expect(page.locator("#about h2")).toBeVisible();
+      const triggers = page.locator("#about button[aria-expanded]");
+      await expect(triggers).toHaveCount(4);
+      await expect(triggers.first()).toHaveAttribute("aria-expanded", "true");
+      await triggers.nth(2).click();
+      await expect(triggers.nth(2)).toHaveAttribute("aria-expanded", "true");
+      await expect(triggers.first()).toHaveAttribute("aria-expanded", "false");
     });
 
     test("contact section has form and email link", async ({ page }) => {
       await page.goto(`/${locale}`);
       await expect(page.locator("#contact form")).toBeVisible();
-      await expect(page.getByRole("link", { name: /santiagot\.roa@gmail\.com/i })).toBeVisible();
+      // The footer repeats the address; assert the one in the contact section.
+      await expect(
+        page
+          .locator("#contact")
+          .getByRole("link", { name: /santiagot\.roa@gmail\.com/i })
+          .first()
+      ).toBeVisible();
+    });
+
+    test("pricing section shows a four-stop size scale and a contact CTA", async ({ page }) => {
+      await page.goto(`/${locale}`);
+      await expect(page.locator("#pricing h2")).toBeVisible();
+      const stops = page.locator("#pricing ol > li");
+      await expect(stops).toHaveCount(4);
+      await expect(page.locator("#pricing a[href='#contact']")).toBeVisible();
+      // The Small/Large ends row is decorative and must be hidden from assistive tech.
+      const ends = page.locator("#pricing ol").locator("xpath=preceding-sibling::div[1]");
+      await expect(ends.locator("span")).toHaveCount(2);
+      await expect(ends).toHaveAttribute("aria-hidden", "true");
+    });
+
+    test("pricing scale ticks are fully visible under reduced motion", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`/${locale}`);
+      await page.locator("#pricing ol").scrollIntoViewIfNeeded();
+      const ticks = page.locator("#pricing ol > li > :first-child");
+      await expect(ticks).toHaveCount(4);
+      for (let i = 0; i < 4; i++) {
+        await expect(ticks.nth(i)).toHaveCSS("opacity", "1");
+      }
     });
 
     // ── Contact form ─────────────────────────────────────────────────────────

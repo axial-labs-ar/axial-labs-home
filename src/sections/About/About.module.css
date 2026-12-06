@@ -1,48 +1,248 @@
-.heading {
-  font-family: var(--font-display);
-  font-size: clamp(var(--size-40), 5vw, var(--size-72));
-  font-weight: var(--weight-semibold);
-  letter-spacing: var(--track-tight);
-  line-height: var(--lh-snug);
-  color: var(--axial-bone);
-  margin: var(--space-3) 0 var(--space-8);
-}
-
-.columns {
+/* 3 / 9 split shared with the other section heads */
+.head,
+.body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-12);
-  align-items: start;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
 }
 
-@media (max-width: 768px) {
-  .columns {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
+@media (min-width: 1024px) {
+  .head,
+  .body {
+    grid-template-columns: 3fr 9fr;
   }
 }
 
-.pullQuote {
-  font-family: var(--font-editorial);
-  font-size: clamp(var(--size-24), 4vw, var(--size-40));
-  line-height: var(--lh-loose);
+.head {
+  margin: var(--space-8) 0 var(--space-16);
+}
+
+.head > p {
+  padding-top: var(--space-3);
+  align-self: start;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(var(--size-40), 6.4vw, var(--size-128));
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--track-display-xl);
+  line-height: 0.92;
   color: var(--axial-bone);
-  margin: 0 0 var(--space-6);
-  padding: 0;
-  border: none;
+  max-width: 12ch;
+  text-wrap: balance;
 }
 
-.body {
-  font-family: var(--font-body);
-  font-size: var(--size-16);
-  line-height: var(--lh-normal);
-  color: var(--graphite-300);
-  margin: 0;
+/* ── Index column ─────────────────────────────────────────────────────── */
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-self: start;
+  padding-top: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--size-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--track-wider);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
-.principleList {
+@media (min-width: 1024px) {
+  .aside {
+    position: sticky;
+    top: var(--space-24);
+  }
+}
+
+@media (max-width: 1023px) {
+  .aside {
+    display: none;
+  }
+}
+
+.indexLabel {
+  color: var(--axial-voltage);
+}
+
+.counter {
+  color: var(--graphite-400);
+}
+
+/* ── Accordion ────────────────────────────────────────────────────────── */
+.list {
   list-style: none;
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  border-top: 1px solid var(--graphite-800);
+  border-top: 1px solid var(--graphite-700);
+}
+
+.item {
+  position: relative;
+  border-bottom: 1px solid var(--graphite-700);
+}
+
+/* Voltage tick on the open entry's top edge */
+.item::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: var(--space-12);
+  height: 1px;
+  background: var(--axial-voltage);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-hero) var(--ease-axial);
+}
+
+.item[data-open]::before {
+  transform: scaleX(1);
+}
+
+.itemHeading {
+  font: inherit;
+}
+
+.trigger {
+  display: grid;
+  grid-template-columns: var(--space-12) minmax(0, 1fr) auto var(--space-6);
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-6) 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.itemIndex,
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--size-12);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--track-wider);
+  text-transform: uppercase;
+  color: var(--graphite-500);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--duration-ui) var(--ease-axial);
+}
+
+.question {
+  font-family: var(--font-display);
+  font-size: clamp(var(--size-24), 3vw, var(--size-40));
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--track-tightest);
+  line-height: 1.05;
+  color: var(--graphite-300);
+  transition: color var(--duration-ui) var(--ease-axial), transform var(--duration-hero)
+    var(--ease-axial);
+}
+
+.trigger:hover .question,
+.item[data-open] .question {
+  color: var(--axial-bone);
+}
+
+.trigger:hover .question {
+  transform: translateX(var(--space-2));
+}
+
+.item[data-open] .itemIndex {
+  color: var(--axial-voltage);
+}
+
+.item[data-open] .meta {
+  color: var(--graphite-300);
+}
+
+/* Plus that folds into a minus: two 1px strokes, the vertical one collapses */
+.icon {
+  position: relative;
+  width: var(--space-4);
+  height: var(--space-4);
+  justify-self: end;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--axial-bone);
+  transition: transform var(--duration-hero) var(--ease-axial);
+}
+
+.icon::after {
+  transform: rotate(90deg);
+}
+
+.item[data-open] .icon::after {
+  transform: rotate(0deg);
+}
+
+/* Height animates through a 0fr → 1fr grid row: no measured heights */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-hero) var(--ease-axial);
+}
+
+.item[data-open] .panel {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.answer {
+  margin-left: calc(var(--space-12) + var(--space-4));
+  padding-bottom: var(--space-8);
+  max-width: 58ch;
+  font-size: clamp(var(--size-16), 1.3vw, var(--size-20));
+  line-height: var(--lh-normal);
+  color: var(--graphite-200);
+  opacity: 0;
+  transform: translateY(calc(var(--space-2) * -1));
+  transition: opacity var(--duration-ui) var(--ease-axial), transform var(--duration-hero)
+    var(--ease-axial);
+}
+
+.item[data-open] .answer {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
+}
+
+@media (max-width: 640px) {
+  .trigger {
+    grid-template-columns: var(--space-8) minmax(0, 1fr) var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .meta {
+    display: none;
+  }
+
+  .answer {
+    margin-left: calc(var(--space-8) + var(--space-3));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item::before,
+  .question,
+  .icon::before,
+  .icon::after,
+  .panel,
+  .answer {
+    transition: none;
+  }
+
+  .trigger:hover .question {
+    transform: none;
+  }
 }

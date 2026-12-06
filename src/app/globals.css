@@ -1,5 +1,7 @@
 /* Token layer — source of truth for all visual values */
 @import "../../brand/tokens/build/tokens.css";
+/* v1.5 "Terrain" additions: terrain-*, size-200/240, track-display-xl, .panel */
+@import "../../brand/branding/evolution-v1.5/tokens/tokens-v1.5-additions.css";
 
 /* Font variables — Inter variable font (opsz axis) for both display and body */
 :root {
@@ -117,13 +119,15 @@ a {
 /* Fixed page-level left axis line */
 .page-axis-line {
   position: fixed;
-  left: clamp(24px, 5vw, 96px);
+  /* Tracks the centered --max-wide column, same as SectionFrame's axis */
+  left: calc(max(0px, (100% - var(--max-wide)) / 2) + clamp(var(--space-6), 5vw, var(--space-24)));
   top: 0;
   width: 1px;
   height: 100vh;
   background: var(--graphite-700);
   pointer-events: none;
-  z-index: calc(var(--z-3) - 1);
+  /* Behind content: sections with a surface cover it instead of being cut by it */
+  z-index: -1;
 }
 
 @media (max-width: 480px) {

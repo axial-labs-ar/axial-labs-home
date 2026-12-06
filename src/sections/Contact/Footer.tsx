@@ -1,6 +1,7 @@
-import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher/LocaleSwitcher";
+import { TerrainCanvas } from "@/components/Terrain/TerrainCanvas";
 import { SITE } from "@/content/site";
+import { useTranslations } from "next-intl";
 import styles from "./Footer.module.css";
 
 type Props = { locale: string };
@@ -11,57 +12,15 @@ export function Footer({ locale }: Props) {
   return (
     <footer className={styles.footer}>
       <div className={styles.wordmarkWrapper} role="img" aria-label="Axial Labs">
-        <svg
-          viewBox="0 0 800 240"
-          xmlns="http://www.w3.org/2000/svg"
-          color="currentColor"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <line
-            x1="80"
-            y1="40"
-            x2="80"
-            y2="200"
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeLinecap="square"
-            strokeOpacity="0.4"
-          />
-          <text
-            x="100"
-            y="32"
-            style={{ fontFamily: "var(--font-mono)", fontSize: "12px" }}
-            fill="currentColor"
-            fillOpacity="0.6"
-          >
-            → AL / WORDMARK / v1.0
-          </text>
-          <text
-            x="400"
-            y="140"
-            textAnchor="middle"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "96px",
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
-            }}
-            fill="currentColor"
-          >
-            AXIAL LABS
-          </text>
-          <text
-            x="400"
-            y="184"
-            textAnchor="middle"
-            style={{ fontFamily: "var(--font-mono)", fontSize: "12px", letterSpacing: "0.06em" }}
-            fill="currentColor"
-            fillOpacity="0.6"
-          >
-            ENGINEERED IDENTITY · EST. 2026 · AXIS-ALIGNED
-          </text>
-        </svg>
+        <TerrainCanvas seed={7} scale={380} levels={22} step={6} alpha={0.8} survey />
+        <span className={styles.wordmarkMeta} aria-hidden="true">
+          <span>→ AL / Wordmark / v1.5</span>
+          <span>Terrain · seed 0007</span>
+        </span>
+        <span className={styles.wordmark} aria-hidden="true">
+          Axial Labs
+        </span>
+        <span className={styles.ruler} aria-hidden="true" />
       </div>
 
       <div className={styles.columns}>

@@ -1,9 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { drawDown, fadeIn, fadeUp } from "@/lib/motion";
+import { motion } from "motion/react";
+import type { ReactNode } from "react";
 import styles from "./SectionFrame.module.css";
 
 type Props = {
@@ -11,6 +11,9 @@ type Props = {
   total: number;
   id: string;
   label?: string;
+  /** Full-bleed layer painted behind the content (e.g. a terrain canvas). */
+  backdrop?: ReactNode;
+  className?: string;
   children: ReactNode;
 };
 
@@ -18,7 +21,7 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-export function SectionFrame({ index, total, id, label, children }: Props) {
+export function SectionFrame({ index, total, id, label, backdrop, className, children }: Props) {
   const reduced = useReducedMotion();
 
   const axisVariants = reduced ? { hidden: { scaleY: 1 }, visible: { scaleY: 1 } } : drawDown;
@@ -30,7 +33,12 @@ export function SectionFrame({ index, total, id, label, children }: Props) {
     : fadeUp(0.1);
 
   return (
-    <section id={id} className={styles.frame} aria-labelledby={`${id}-heading`}>
+    <section
+      id={id}
+      className={className ? `${styles.frame} ${className}` : styles.frame}
+      aria-labelledby={`${id}-heading`}
+    >
+      {backdrop}
       <motion.div
         className={styles.axisLine}
         aria-hidden="true"

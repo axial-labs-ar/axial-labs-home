@@ -7,8 +7,12 @@
     "cta_ghost": "What we do →",
     "coordinate": "04°N · 73°W · v1.0"
   },
+  "ticker": {
+    "items": "Design systems · Product UI · Full-stack · Automation · Tooling · Bilingual delivery"
+  },
   "services": {
     "eyebrow": "// SERVICES",
+    "heading": "Four disciplines. One repository.",
     "s01": {
       "code": "01 / 04",
       "title": "Full-stack development.",
@@ -32,15 +36,28 @@
   },
   "about": {
     "eyebrow": "// ABOUT",
-    "heading": "Built around an axis.",
-    "pull_quote": "Most agencies hand you a PDF. We hand you a repository.",
-    "body": "We are a small team of designers and engineers building brand systems for ambitious companies. We work in repos, ship in weeks, and measure twice.",
-    "principles_eyebrow": "// DIFFERENTIATION",
-    "p01": "We design the system and the software.",
-    "p02": "Engineering-grade precision applied to brand work.",
-    "p03": "Modular outputs. No one-off deliverables.",
-    "p04": "Tooling as a deliverable: prompt libraries, generators, CI pipelines.",
-    "p05": "AI-native production: every asset regeneratable from tokens and prompts."
+    "heading": "Read the terrain. Ship the system.",
+    "index_label": "→ Index",
+    "q01": {
+      "q": "Who we are",
+      "meta": "Santa Fe, AR",
+      "a": "A design and engineering studio in Santa Fe, Argentina, founded in 2026. Brand and software live in one repository, built from the same tokens. We work in English and Spanish, on UTC−3, async by default."
+    },
+    "q02": {
+      "q": "How we work",
+      "meta": "Short cycles",
+      "a": "In short cycles that show results early. From the first weeks you already have something working: a direction, a screen, a token set you can test. From there we ship in visible increments. Survey, focus and compile set the order; your project sets the pace."
+    },
+    "q03": {
+      "q": "What you keep",
+      "meta": "Repository",
+      "a": "A repository, not a PDF. W3C design tokens, a component library, templates and the written brief, all versioned in Git. Your team can work with it from day one, and we stay close for whatever comes next."
+    },
+    "q04": {
+      "q": "Who we work with",
+      "meta": "Any scale",
+      "a": "Anyone with a product to build or a brand to sharpen. Founders shipping their first version, startups growing past their first look, and established teams that need a system their people can keep using. In English or Spanish, from anywhere."
+    }
   },
   "contact": {
     "eyebrow": "// CONTACT",
@@ -74,44 +91,28 @@
   },
   "pricing": {
     "eyebrow": "// PRICING",
-    "hourly_eyebrow": "→ Early access · Pilot",
-    "hourly_title": "Billed hourly.",
-    "hourly_price": "20",
-    "hourly_qualifier": "No commitment · Pay as you go",
-    "hourly_includes": "// Includes",
-    "hourly_i1": "Flexible scope per session",
-    "hourly_i2": "Async collaboration via Slack",
-    "hourly_i3": "Weekly progress check-in",
-    "hourly_i4": "Git-tracked deliverables",
-    "hourly_i5": "Brand, UI, or automation work",
-    "hourly_note_strong": "Designed for first customers.",
-    "hourly_note_body": "Book a block of hours. Start small, expand as the work grows. For founders who want to ship without a long-term retainer.",
-    "hourly_cta": "Book hours",
-    "divider_label": "→ Fixed-rate engagements",
-    "studio_tier": "Studio",
-    "studio_subtitle": "Full engagement.",
-    "studio_price": "$24,000+",
-    "studio_f1": "Complete brand system",
-    "studio_f2": "Design tokens + component library",
-    "studio_f3": "Product UI design and build",
-    "studio_f4": "Dedicated team, four-week sprint",
-    "studio_cta": "Get in touch",
-    "os_tier": "OS · Starter kit",
-    "os_subtitle": "Productized.",
-    "os_price": "$4,800/mo",
-    "os_f1": "Tokenized identity system",
-    "os_f2": "Figma library + Storybook",
-    "os_f3": "Monthly token updates",
-    "os_f4": "Async design support",
-    "os_cta": "Start",
-    "foundry_tier": "Foundry · Open source",
-    "foundry_subtitle": "Free forever.",
-    "foundry_price": "$0",
-    "foundry_f1": "Axial token primitives",
-    "foundry_f2": "Style Dictionary config",
-    "foundry_f3": "Base component scaffold",
-    "foundry_f4": "MIT license",
-    "foundry_cta": "GitHub"
+    "heading": "Priced to the size of the work.",
+    "lead": "From a single fix to a full product. Pay by the hour or by the project, whichever fits.",
+    "scale_start": "Small",
+    "scale_end": "Large",
+    "z1": {
+      "title": "A focused fix",
+      "desc": "Audit, bug, one feature"
+    },
+    "z2": {
+      "title": "A landing page",
+      "desc": "One page, launch-ready"
+    },
+    "z3": {
+      "title": "A marketing site",
+      "desc": "Multi-page, bilingual, CMS"
+    },
+    "z4": {
+      "title": "A product",
+      "desc": "MVP or platform"
+    },
+    "cta": "Request a proposal",
+    "note": "Brief → 30-min call → proposal in 48 h"
   },
   "footer": {
     "legal": "© 2026 — Axial Labs // Systems for ambitious software",

@@ -1,37 +1,81 @@
 .strip {
+  position: relative;
   overflow: hidden;
-  border-top: 1px solid var(--graphite-700);
-  border-bottom: 1px solid var(--graphite-700);
-  padding: var(--space-3) 0;
+  border-top: 1px solid var(--graphite-800);
+  border-bottom: 1px solid var(--graphite-800);
+  padding: var(--space-4) 0;
+  background: var(--axial-black);
+  user-select: none;
+  /* Items dissolve into the edges instead of being cut by them */
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--axial-black) 14%,
+    var(--axial-black) 86%,
+    transparent
+  );
+}
+
+/* Tick rail on the top edge and a center axis: the reading line items pass through */
+.strip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--graphite-700) 1px, transparent 1px) 0 0 / 16px 4px
+    repeat-x;
+  pointer-events: none;
+}
+
+.axis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(var(--graphite-600), var(--graphite-600)) top / 1px 6px no-repeat,
+    linear-gradient(var(--graphite-600), var(--graphite-600)) bottom / 1px 6px no-repeat;
+  pointer-events: none;
 }
 
 .track {
   display: flex;
-  white-space: nowrap;
   width: max-content;
-  animation: ticker 18s linear infinite;
+  will-change: transform;
 }
 
-.segment {
+.item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0 var(--space-6);
+  border-right: 1px solid var(--graphite-800);
+  white-space: nowrap;
+  opacity: 0.28;
+}
+
+.index {
   font-family: var(--font-mono);
-  font-size: var(--size-12);
+  font-size: 0.625rem;
+  font-weight: var(--weight-medium);
   letter-spacing: var(--track-wider);
-  text-transform: uppercase;
-  color: var(--graphite-400);
-  padding-right: 0;
+  color: var(--axial-voltage);
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-25%);
-  }
+.label {
+  font-family: var(--font-display);
+  font-size: clamp(var(--size-16), 1.4vw, var(--size-20));
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--track-tight);
+  line-height: 1;
+  color: var(--axial-bone);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
+  .item {
+    opacity: 1;
   }
 }

@@ -5,25 +5,50 @@
   padding-bottom: var(--space-8);
 }
 
+/* Terrain wordmark sheet: letters over a survey tile, tick ruler beneath (v1.5). */
 .wordmarkWrapper {
-  width: 100%;
-  max-width: 800px;
-  color: var(--axial-bone);
-  margin: 0 0 var(--space-24);
+  position: relative;
+  container-type: inline-size;
   overflow: hidden;
+  color: var(--axial-bone);
+  margin: 0 0 var(--space-16);
+  padding: 0 0 var(--space-4);
+  border-bottom: 1px solid var(--graphite-700);
 }
 
-@media (max-width: 480px) {
-  .wordmarkWrapper {
-    max-width: 240px;
-    margin: 0 0 var(--space-12);
-  }
+.wordmarkMeta {
+  position: relative;
+  z-index: var(--z-1);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--size-12);
+  letter-spacing: var(--track-wider);
+  text-transform: uppercase;
+  color: var(--graphite-400);
 }
 
-.wordmarkWrapper svg {
+.wordmark {
+  position: relative;
+  z-index: var(--z-1);
   display: block;
-  width: 100%;
-  height: auto;
+  font-family: var(--font-display);
+  font-size: 23.4cqw;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.055em;
+  line-height: 0.8;
+  white-space: nowrap;
+  padding: var(--space-12) 0 var(--space-6);
+}
+
+.ruler {
+  position: relative;
+  z-index: var(--z-1);
+  display: block;
+  height: 8px;
+  background: linear-gradient(var(--graphite-500), var(--graphite-500)) bottom / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--graphite-500) 1px, transparent 1px) 0 0 / 5% 8px repeat-x;
 }
 
 .columns {

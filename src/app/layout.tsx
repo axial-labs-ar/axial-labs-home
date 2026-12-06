@@ -24,7 +24,7 @@ const orgJsonLd = {
   "@type": "Organization",
   name: SITE.name,
   url: SITE_URL,
-  logo: `${SITE_URL}/logos/axial-icon.svg`,
+  logo: `${SITE_URL}/icon.svg`,
   sameAs: [SITE.social.x, SITE.social.github],
   contactPoint: {
     "@type": "ContactPoint",

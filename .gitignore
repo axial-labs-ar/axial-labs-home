@@ -22,3 +22,10 @@ npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
+
+# Brainstorm mockups
+.superpowers/
+
+# Playwright output
+playwright-report/
+test-results/
