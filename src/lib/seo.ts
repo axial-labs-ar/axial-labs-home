@@ -1,4 +1,4 @@
-export const SITE_URL = "https://axiallabs.com";
+export const SITE_URL = "https://axiallabs.dev";
 
 export function buildAlternates(locale: string) {
   return {

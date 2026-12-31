@@ -21,7 +21,7 @@ The API route also hard-codes the recipient address and uses Resend's test sende
 - Fixing the origin check (see Follow-ups).
 - Making the form work without JavaScript.
 - An auto-reply email to the sender.
-- Verifying axiallabs.com in Resend or changing the sender domain.
+- Verifying axiallabs.dev in Resend or changing the sender domain.
 - Any visual change to the form.
 
 ## Error codes and copy
@@ -52,7 +52,7 @@ Strings live under `contact.form.errors.<code>` in both `messages/en.json` and `
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
 | `CONTACT_TO_EMAIL` | Yes, when `RESEND_API_KEY` is set | none | Where briefs are delivered |
-| `CONTACT_FROM_EMAIL` | No | `Axial Labs <onboarding@resend.dev>` | Sender. Change once axiallabs.com is verified in Resend |
+| `CONTACT_FROM_EMAIL` | No | `Axial Labs <onboarding@resend.dev>` | Sender. Change once axiallabs.dev is verified in Resend |
 
 If `RESEND_API_KEY` is set but `CONTACT_TO_EMAIL` is missing, the route logs a configuration error and returns 500, so a misconfigured deploy fails loudly instead of sending nowhere. Both variable names are added to `.env.local.example`.
 
@@ -85,6 +85,6 @@ If `RESEND_API_KEY` is set but `CONTACT_TO_EMAIL` is missing, the route logs a c
 
 ## Follow-ups (recommended, separate PRs)
 
-1. **Origin check bypass (security).** `origin.includes(host)` accepts `https://axiallabs.com.attacker.net`. Compare the exact origin against an allow-list.
+1. **Origin check bypass (security).** `origin.includes(host)` accepts `https://axiallabs.dev.attacker.net`. Compare the exact origin against an allow-list.
 2. Make the form work without JavaScript.
-3. Verify axiallabs.com in Resend and set `CONTACT_FROM_EMAIL`.
+3. Verify axiallabs.dev in Resend and set `CONTACT_FROM_EMAIL`.
