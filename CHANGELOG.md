@@ -53,6 +53,6 @@ First production-ready release. Four-section marketing site at `/en` and `/es`.
 ### Notes for ops
 
 - Set `RESEND_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` in Vercel environment variables before promoting to production. See `.env.local.example`.
-- The `from` address (`contact@axiallabs.com`) must be a verified Resend domain.
+- The `from` address (`contact@axiallabs.dev`) must be a verified Resend domain.
 - Run `cd brand/tokens && npx style-dictionary build` before `next build` if tokens have changed.
-- Lighthouse ≥ 95 target: run `npx lighthouse https://axiallabs.com/en --output html` after production deploy.
+- Lighthouse ≥ 95 target: run `npx lighthouse https://axiallabs.dev/en --output html` after production deploy.

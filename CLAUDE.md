@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-The production marketing site for `axiallabs.com` — a Next.js 15 App Router site, dark-only, bilingual (en/es). The design system lives in `./brand/` (git submodule). The web implementation sources all tokens, logos, copy rules, and component specs from there.
+The production marketing site for `axiallabs.dev` — a Next.js 15 App Router site, dark-only, bilingual (en/es). The design system lives in `./brand/` (git submodule). The web implementation sources all tokens, logos, copy rules, and component specs from there.
 
 ## Design system reference
 
